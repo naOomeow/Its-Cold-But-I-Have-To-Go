@@ -1,0 +1,55 @@
+:root{
+    /* Colors for the Dialogue Box */
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(39, 38, 38);
+}
+
+#imageBox{
+    position: relative;
+}
+
+#Start{
+    display: flex;
+    flex-direction: column;
+    height: 100px;
+    width: 200px;
+    justify-content: center;
+    position:absolute;
+    top: 700px;
+    left: 500px;
+}
+
+#Start button{
+    font-size: 30px;
+    background-color: rgb(96, 70, 46);
+    border: none;
+    color: white;
+    padding: 10px 0px;
+    cursor: pointer;
+}
+
+#imageBox.title{
+    height: 90vh;
+    width: 90vw;
+    border: 1px solid black;
+    background-image: url(/images/Its\ Cold\ Title.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+#imageBox.attic{
+        height: 90vh;
+    width: 90vw;
+    border: 1px solid black;
+    background-image: url(/images/attic.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+}
