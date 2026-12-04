@@ -8,8 +8,13 @@ const msgLibrary = {
     start: `Huh? W...w..where am i?`,
     look: `Let's see now, there should be a tool here..` ,
     trapDoorUnopen: `I need something to pry this open with..`,
-    window: `Its snowing... It looks cold out.` 
-    
+    trapDoorOpen: `Its open... I can go down now.`,
+    window: `Its snowing... It looks cold out.`, 
+    cobWebUnclean: `Those look really nasty...`,
+    toolBox: `Maybe there is something useful in there...`,
+    toyBox: `A box of toys... The Toys look familiar...`,
+    furniture1: `Just some old furniture...`,
+    furniture2: `More... Stuff...`,
 };
 
 const root = document.querySelector(`#root`);
@@ -74,8 +79,6 @@ function atticTrapDoor(height, width, left, top, msg) {
 //attic window, height = 30%, width = 20%, left = 40%, top = 19%, msg = msgLibrary["window"]
 //height, width, left, top, msg
 function atticItems() {
-    if (dialoguePlay !== true) {
-        atticWindow(`30%`, `20%`, `40%`, `19%`, msgLibrary["window"] );
-        atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"])
-    };
+    atticWindow(`30%`, `20%`, `40%`, `19%`, msgLibrary["window"] );
+    atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"])
 };
