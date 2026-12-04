@@ -32,6 +32,7 @@ function startGame() {
 };
 
 //use this for all dialogues
+//type 1 = another dialogue, 0 = remove child
 function dialogue(say) {
     if (dialoguePlay !== false) {
         return;
@@ -39,8 +40,8 @@ function dialogue(say) {
     const dialogueBox = document.createElement(`div`);
         dialogueBox.setAttribute(`class`, `dialogues`);
         dialogueBox.addEventListener(`click`, () => {
-        imageBox.removeChild(dialogueBox);
-        dialoguePlay = false;
+            imageBox.removeChild(dialogueBox);
+            dialoguePlay = false;
     });
     const p = document.createElement(`p`);
     p.textContent = say;
@@ -53,6 +54,7 @@ startBtn.addEventListener(`click`, () => {
     gameStart = true;
     startGame();
     dialogue(msgLibrary["start"]);
+
 });
 
 function createScreenElement(height, width, left, top, msg) {
@@ -62,6 +64,7 @@ function createScreenElement(height, width, left, top, msg) {
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
+    element.style.backgroundColor = `#00000065`;
     imageBox.appendChild(element);
     element.addEventListener(`click`, () => {
         dialogue(msg);
@@ -99,7 +102,11 @@ function toolBox(height, width, left, top, msg) {
 //attic window, height = 30%, width = 20%, left = 40%, top = 19%, msg = msgLibrary["window"]
 //height, width, left, top, msg
 function atticItems() {
-    atticWindow(`30%`, `20%`, `40%`, `19%`, msgLibrary["window"] );
+    atticWindow(`30%`, `20%`, `40%`, `16%`, msgLibrary["window"] );
     atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"]);
     toolBox(`15%`, `18%`, `18%`, `40%`, msgLibrary["toolBox"]);
+    furniture1(`25%`, `15%`, `13%`, `60%`, msgLibrary["furniture1"]);
+    furniture2(`25%`, `10%`, `78%`, `67%`, msgLibrary["furniture2"]);
+    cobWeb(`25%`, `10%`, `78%`, `20%`, msgLibrary["cobWebUnclean"]);
+    toyBox(`15%`, `12%`, `75%`, `50%`, msgLibrary["toyBox"]);
 };

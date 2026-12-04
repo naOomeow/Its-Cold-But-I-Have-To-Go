@@ -42,18 +42,18 @@ body{
 }
 
 #imageBox.title{
-    background-image: url(/images/Its\ Cold\ Title.png);
+    background-image: url("images/Its Cold Title.png");
 }
 
 #imageBox.attic{
-    background-image: url(/images/attic.png);
+    background-image: url("images/attic.png");
 }
 
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;
-    width: min(70%);
-    height: min(30%);
+    width: 70%;
+    height: 30%;
     position: absolute;
     left: 15%;
     top: 69%;
@@ -66,3 +66,4 @@ body{
     background-color: rgba(137, 136, 129, 0.418);
     display: inline-block;
 }
+
