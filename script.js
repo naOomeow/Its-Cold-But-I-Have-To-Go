@@ -54,17 +54,17 @@ startBtn.addEventListener(`click`, () => {
     gameStart = true;
     startGame();
     dialogue(msgLibrary["start"]);
-
 });
 
 function createScreenElement(height, width, left, top, msg) {
-    const element = document.createElement(`div`);
+    const element = document.createElement(`button`);
     element.style.height = height;
     element.style.width = `clamp(100px, ${width}, 400px)`;
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
     element.style.backgroundColor = `#00000065`;
+    element.style.border = `none`;
     imageBox.appendChild(element);
     element.addEventListener(`click`, () => {
         dialogue(msg);
