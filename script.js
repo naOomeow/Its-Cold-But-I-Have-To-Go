@@ -3,10 +3,11 @@ let dialoguePlay = false;
 
 let level = ``;
 
+//Dialogue Messages
 const msgLibrary = {
     start: `Huh? W...w..where am i?`,
     look: `Let's see now, there should be a tool here..` ,
-    trapdoorUnopen: `I need something to pry this open with..`,
+    trapDoorUnopen: `I need something to pry this open with..`,
     window: `Its snowing... It looks cold out.` 
     
 };
@@ -26,6 +27,9 @@ function startGame() {
 
 //use this for all dialogues
 function dialogue(say) {
+    if (dialoguePlay !== false) {
+        return;
+    }
     const dialogueBox = document.createElement(`div`);
     dialogueBox.setAttribute(`class`, `dialogues`);
     dialogueBox.addEventListener(`click`, () => {
@@ -61,5 +65,7 @@ function atticWindow(msg) {
 }
 
 function atticItems() {
-    atticWindow(msgLibrary["window"]);
+    if (dialoguePlay !== true) {
+        atticWindow(msgLibrary["window"]);
+    }
 }
