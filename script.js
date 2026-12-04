@@ -23,6 +23,7 @@ function startGame() {
     imageBox.setAttribute(`class`, `attic`)
     level = `attic`;
     console.log(gameStart);
+    atticItems();
 };
 
 //use this for all dialogues
@@ -31,18 +32,17 @@ function dialogue(say) {
         return;
     }
     const dialogueBox = document.createElement(`div`);
-    dialogueBox.setAttribute(`class`, `dialogues`);
-    dialogueBox.addEventListener(`click`, () => {
+        dialogueBox.setAttribute(`class`, `dialogues`);
+        dialogueBox.addEventListener(`click`, () => {
         imageBox.removeChild(dialogueBox);
         dialoguePlay = false;
-        atticItems();
     });
     const p = document.createElement(`p`);
     p.textContent = say;
     dialogueBox.appendChild(p);
     imageBox.appendChild(dialogueBox);
     dialoguePlay = true;
-}
+};
 
 startBtn.addEventListener(`click`, () => {
     gameStart = true;
@@ -50,22 +50,32 @@ startBtn.addEventListener(`click`, () => {
     dialogue(msgLibrary["start"]);
 });
 
-
-function atticWindow(msg) {
-    const window = document.createElement(`div`);
-    window.style.height = `30%`;
-    window.style.width = `20%`;
-    window.style.position = `absolute`;
-    window.style.left = `40%`;
-    window.style.top = `19%`;
-    imageBox.appendChild(window);
-    window.addEventListener(`click`, () => {
+function createScreenElement(height, width, left, top, msg) {
+    const element = document.createElement(`div`);
+    element.style.height = height;
+    element.style.width = `clamp(100px, ${width}, 400px)`;
+    element.style.position = `absolute`;
+    element.style.left = left;
+    element.style.top = top;
+    imageBox.appendChild(element);
+    element.addEventListener(`click`, () => {
         dialogue(msg);
     });
+};
+
+function atticWindow(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
+
+function atticTrapDoor(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg)
 }
 
+//attic window, height = 30%, width = 20%, left = 40%, top = 19%, msg = msgLibrary["window"]
+//height, width, left, top, msg
 function atticItems() {
     if (dialoguePlay !== true) {
-        atticWindow(msgLibrary["window"]);
-    }
-}
+        atticWindow(`30%`, `20%`, `40%`, `19%`, msgLibrary["window"] );
+        atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"])
+    };
+};
