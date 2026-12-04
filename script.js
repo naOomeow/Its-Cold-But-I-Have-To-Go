@@ -1,14 +1,15 @@
 let gameStart = false;
 let dialoguePlay = false;
-let gameLevel = 0;
 
 let level = ``;
 
-const msgLibrary = [
-    { start: `Huh? W...w..where am i?` },
-    {look: `Let's see now, there should be a tool here..`},
-    {trapdoorUnopen: `I need something to pry this open with..`}
-]
+const msgLibrary = {
+    start: `Huh? W...w..where am i?`,
+    look: `Let's see now, there should be a tool here..` ,
+    trapdoorUnopen: `I need something to pry this open with..`,
+    window: `Its snowing... It looks cold out.` 
+    
+};
 
 const root = document.querySelector(`#root`);
 const imageBox = document.querySelector(`#imageBox`);
@@ -20,25 +21,45 @@ function startGame() {
     imageBox.removeAttribute(`class`);
     imageBox.setAttribute(`class`, `attic`)
     level = `attic`;
-    gameLevel++;
     console.log(gameStart);
-    console.log(gameLevel);
 };
 
+//use this for all dialogues
 function dialogue(say) {
-    const dialogue = document.createElement(`div`);
-    dialogue.setAttribute(`class`, `dialogues`);
-    dialogue.addEventListener(`click`, () => {
-        imageBox.removeChild(dialogue);
+    const dialogueBox = document.createElement(`div`);
+    dialogueBox.setAttribute(`class`, `dialogues`);
+    dialogueBox.addEventListener(`click`, () => {
+        imageBox.removeChild(dialogueBox);
+        dialoguePlay = false;
+        atticItems();
     });
     const p = document.createElement(`p`);
     p.textContent = say;
-    dialogue.appendChild(p);
-    imageBox.appendChild(dialogue);
+    dialogueBox.appendChild(p);
+    imageBox.appendChild(dialogueBox);
+    dialoguePlay = true;
 }
 
 startBtn.addEventListener(`click`, () => {
+    gameStart = true;
     startGame();
-    dialogue(msgLibrary[0].start);
+    dialogue(msgLibrary["start"]);
 });
 
+
+function atticWindow(msg) {
+    const window = document.createElement(`div`);
+    window.style.height = `30%`;
+    window.style.width = `20%`;
+    window.style.position = `absolute`;
+    window.style.left = `40%`;
+    window.style.top = `19%`;
+    imageBox.appendChild(window);
+    window.addEventListener(`click`, () => {
+        dialogue(msg);
+    });
+}
+
+function atticItems() {
+    atticWindow(msgLibrary["window"]);
+}
