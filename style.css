@@ -14,7 +14,7 @@ body{
     position: relative;
 }
 
-#Start{
+#startBtnCont{
     display: flex;
     flex-direction: column;
     height: 100px;
@@ -25,7 +25,7 @@ body{
     left: 500px;
 }
 
-#Start button{
+#startBtnCont button{
     font-size: 30px;
     background-color: rgb(96, 70, 46);
     border: none;
@@ -35,8 +35,8 @@ body{
 }
 
 #imageBox.title{
-    height: 90vh;
-    width: 90vw;
+    height: 1000px;
+    width: 1000px;
     border: 1px solid black;
     background-image: url(/images/Its\ Cold\ Title.png);
     background-position: center;
@@ -52,4 +52,26 @@ body{
     background-position: center;
     background-repeat: no-repeat;
     background-size: contain;
+}
+
+.dialogues{
+    background-color: rgba(0, 0, 0, 0.381);
+    box-sizing: border-box;
+    width: 70%;
+    height: 30%;
+    position: absolute;
+    left: 260px;
+    top: 630px;
+    padding: 30px 50px;
+}
+.dialogues p {
+    font-size: 30px;
+    color: black;
+    text-shadow: 0 0 5px white;
+    background-color: rgba(137, 136, 129, 0.418);
+    display: inline-block;
+}
+
+.dialogues .nextBtn{
+
 }
