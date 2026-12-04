@@ -73,12 +73,33 @@ function atticWindow(height, width, left, top, msg) {
 };
 
 function atticTrapDoor(height, width, left, top, msg) {
-    createScreenElement(height, width, left, top, msg)
-}
+    createScreenElement(height, width, left, top, msg);
+};
+
+function furniture1(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
+
+function furniture2(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
+
+function toyBox(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
+
+function cobWeb(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
+
+function toolBox(height, width, left, top, msg) {
+    createScreenElement(height, width, left, top, msg);
+};
 
 //attic window, height = 30%, width = 20%, left = 40%, top = 19%, msg = msgLibrary["window"]
 //height, width, left, top, msg
 function atticItems() {
     atticWindow(`30%`, `20%`, `40%`, `19%`, msgLibrary["window"] );
-    atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"])
+    atticTrapDoor(`16%`, `20%`, `40%`, `58%`, msgLibrary["trapDoorUnopen"]);
+    toolBox(`15%`, `18%`, `18%`, `40%`, msgLibrary["toolBox"]);
 };
