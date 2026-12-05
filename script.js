@@ -8,7 +8,6 @@ const states = {
     crowBarPicked: false,
     roomDoorOpen: false,
     dinoImageViewed: false,
-    roomDoorOpen : false,
 };
 
 //Dialogue Messages
