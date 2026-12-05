@@ -107,7 +107,13 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.style.cursor = `pointer`;
     element.style.padding = `0px`;
     element.setAttribute(`class`, `clickies`); // dory_
-    element.onclick = () => dialogue(msg, onClose);
+    element.onclick = () => {
+        if (msg !== null) {
+            dialogue(msg, onClose);        
+        } else {
+            onClose();
+        }
+    };
     interactionScreen.appendChild(element);
     return element;
 };
@@ -153,7 +159,7 @@ function returnToysBox() {
 };
 
 function toyBoxInteractions() {
-    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToysBox);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, null, returnToysBox);
     backbtn.classList.add(`icon`);
     backbtn.classList.add(`backButton`);
 }
@@ -219,7 +225,7 @@ function toolBoxInteractionScreen() {
         duster.style.transform = `skewY(5deg)`;
         duster.setAttribute(`id`, `duster`);
     }
-    const backbtn = createScreenElement(`15%`, `100%`, `0%`, `80%`, `...`, toolBoxReturn);
+    const backbtn = createScreenElement(`15%`, `100%`, `0%`, `80%`, null, toolBoxReturn);
     backbtn.classList.add(`icon`);
     backbtn.classList.add(`backButton`);
 };
@@ -274,7 +280,7 @@ function returnToRoomDoorOpen() {
 function lookPhotoPeople() {
     changeBackground(`peoplePhoto`);
     clearInteractionButtons();
-    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`,states["roomDoorOpen"] === true ? returnToRoomDoorOpen : returnToRoom);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, null,states["roomDoorOpen"] === true ? returnToRoomDoorOpen : returnToRoom);
     backbtn.classList.add(`icon`);
     backbtn.classList.add(`backButton`);
 };
@@ -291,7 +297,7 @@ function lookPhotoDino() {
     } else if(states["dinoImageViewed"] === true){
         changeBackgroundDino();
     };
-    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, null, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
     backbtn.classList.add(`icon`);
     backbtn.classList.add(`backButton`);
 };
@@ -300,7 +306,7 @@ function lookPhotoCat() {
     changeBackground(`catPhoto`);
     clearInteractionButtons();
     dialogue(msgLibrary2["photoCat"]);
-    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, null, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
     backbtn.classList.add(`icon`);
     backbtn.classList.add(`backButton`);
 };
@@ -315,7 +321,6 @@ function lookRight() {
 function goNextRoom() {
     changeBackground(`stairWay`);
     clearInteractionButtons();
-    changeBackground(`stairWay`);
 };
 
 //height, width, left, top, msg, function
