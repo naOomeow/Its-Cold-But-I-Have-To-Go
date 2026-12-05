@@ -1,7 +1,11 @@
 let gameStart = false;
 let dialoguePlay = false;
-
 let level = ``;
+
+const states = {
+    dusterPicked : false,
+    cobWebRemoved : false,
+}
 
 //Dialogue Messages
 const msgLibrary = {
@@ -15,6 +19,14 @@ const msgLibrary = {
     toyBox: `A box of toys... The Toys look familiar...`,
     furniture1: `Just some old furniture...`,
     furniture2: `More... Stuff...`,
+};
+
+const toolBoxMsg = {
+    screwDriver: `That wont do much...`,
+    hammer: `A hammer would do... But not this one..`,
+    other: `A lockpick?`,
+    duster: `I have a feeling... Those cobwebs are hiding something...`,
+    duster2: `I should clear them out and check...`,
 };
 
 const root = document.querySelector(`#root`);
@@ -73,10 +85,21 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.type = `button`;
     element.style.cursor = `pointer`;
     element.style.padding = `0px`;
-    element.setAttribute(`class`, `clickies`); // dory_ 
+    element.setAttribute(`class`, `clickies`); // dory_
     element.onclick = () => dialogue(msg, onClose);
     interactionScreen.appendChild(element);
+    return element;
 };
+
+function cobWebInteraction() {
+    dialogue(`i should clean these`, () => {
+        imageBox.removeAttribute(`class`);
+        imageBox.setAttribute(`class`, `cobRemoved`);
+        const cobWeb = document.querySelector(`#cobWeb`);
+        cobWeb.remove();
+        states["cobWebRemoved"] = true;
+    })
+}
 
 //height, width, left, top, msg
 function atticItems() {
@@ -85,15 +108,45 @@ function atticItems() {
     createScreenElement(`15%`, `18%`, `10%`, `40%`, msgLibrary["toolBox"], toolBoxView);
     createScreenElement(`25%`, `15%`, `3%`, `60%`, msgLibrary["furniture1"]);
     createScreenElement(`25%`, `10%`, `89%`, `67%`, msgLibrary["furniture2"]);
-    createScreenElement(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"]);
+    if (states["cobWebRemoved"] !== true) {
+        const cobWeb = createScreenElement(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"], states["dusterPicked"]? cobWebInteraction : ``);
+        cobWeb.setAttribute(`id`, `cobWeb`);
+    }
     createScreenElement(`15%`, `12%`, `87%`, `50%`, msgLibrary["toyBox"]);
 };
 
 //toolbox
-const intScrnBtn = document.querySelectorAll(`.clickies`);
-
+function dusterSeq() {
+    dialogue(toolBoxMsg["duster2"]);
+    let duster = document.querySelector(`#duster`);
+    duster.remove();
+    states["dusterPicked"] = true;
+}
+//after get the duster
+function toolBoxReturn() {
+    while (interactionScreen.firstChild) {
+        interactionScreen.removeChild(interactionScreen.firstChild);
+    }
+    imageBox.removeAttribute(`class`);
+    if (states["cobWebRemoved"] !== true) {
+        imageBox.setAttribute(`class`, `attic`);
+    } else {
+        imageBox.setAttribute(`class`, `cobRemoved`);
+    };
+    atticItems();
+}
+//height, width, left, top, msg
 function toolBoxInteractionScreen() {
-    
+    createScreenElement(`15%`, `46%`, `43%`, `22%`, toolBoxMsg["hammer"]);
+    const screwD = createScreenElement(`10%`, `25%`, `10%`, `41%`, toolBoxMsg["screwDriver"]);
+    screwD.style.transform = `skewY(-5deg)`; 
+    createScreenElement(`10%`, `25%`, `60%`, `39%`, toolBoxMsg["other"]);
+    if (states["dusterPicked"] !== true) {
+        const duster = createScreenElement(`20%`, `58%`, `38%`, `53%`, toolBoxMsg["duster"], dusterSeq);
+        duster.style.transform = `skewY(5deg)`;
+        duster.setAttribute(`id`, `duster`);
+    }
+    createScreenElement(`15%`, `100%`, `0%`, `80%`, `...` ,toolBoxReturn);
 };
 
 function toolBoxView() {
@@ -106,7 +159,3 @@ function toolBoxView() {
     toolBoxInteractionScreen();
 };
 
-//after get the duster
-function toolBoxReturn() {
-    dialogue(`i could use this on the cobweb`);
-}

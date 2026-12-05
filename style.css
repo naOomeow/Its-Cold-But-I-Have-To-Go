@@ -55,6 +55,10 @@ body{
     background-image: url("images/toolbox.png");
 }
 
+#imageBox.cobRemoved{
+    background-image: url("images/atticCrowBar.png");
+}
+
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;
