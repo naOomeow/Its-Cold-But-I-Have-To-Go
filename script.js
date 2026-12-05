@@ -7,6 +7,8 @@ const states = {
     cobWebRemoved: false,
     crowBarPicked: false,
     roomDoorOpen: false,
+    dinoImageViewed: false,
+    roomDoorOpen : false,
 };
 
 //Dialogue Messages
@@ -85,9 +87,12 @@ function clearInteractionButtons() {
 };
 
 //function to change background image
-function changeBackground(classId) {
+function changeBackground(classId, additional = null) {
     imageBox.removeAttribute(`class`);
     imageBox.setAttribute(`class`, classId);
+    if (additional) {
+        additional();
+    }
 };
 
 function createScreenElement(height, width, left, top, msg, onClose = null) {
@@ -97,7 +102,7 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
-    element.style.backgroundColor = `#00000065`;
+    element.style.backgroundColor = `#00000065`; 
     element.style.border = `none`;
     element.type = `button`;
     element.style.cursor = `pointer`;
@@ -149,7 +154,9 @@ function returnToysBox() {
 };
 
 function toyBoxInteractions() {
-    createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToysBox);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToysBox);
+    backbtn.classList.add(`icon`);
+    backbtn.classList.add(`backButton`);
 }
 
 function toysBoxView() {
@@ -213,7 +220,9 @@ function toolBoxInteractionScreen() {
         duster.style.transform = `skewY(5deg)`;
         duster.setAttribute(`id`, `duster`);
     }
-    createScreenElement(`15%`, `100%`, `0%`, `80%`, `...` ,toolBoxReturn);
+    const backbtn = createScreenElement(`15%`, `100%`, `0%`, `80%`, `...`, toolBoxReturn);
+    backbtn.classList.add(`icon`);
+    backbtn.classList.add(`backButton`);
 };
 
 function toolBoxView() {
@@ -235,12 +244,15 @@ const msgLibrary2 = {
     trophies: `I used to get lots of trophies as a kid too...`,
     hanger: `Thats a weird coat hanger.. Theres nothing in the bag too..`,
     trashbin: `The key couldnt be in the trash..`,
-    photoPeople: `I cant see details on this picture..`,
+    photoPeople: `This photo is messed up, and Nothing is beind the frame..`,
+    photoLook: `Nothing Behind the frame, Cute Kitty.`,
     photoCat: `Reminds me of milo back home...`,
     photoDino: `Whats this..`,
     photoDino2: `What the hell!!!`,
+    photoDino3: `I need to get out...`,
     lookRight: `*Looks Right*`,
     lookRight2: `I... Need to leave soon...`,
+    doorOpen: `The door Opened?`,
 };
 
 function doorUnopenSeq() {
@@ -251,42 +263,76 @@ function returnToRoom() {
     clearInteractionButtons();
     level2buttons();
     changeBackground(`roomOneDoor`);
+};
+
+function returnToRoomDoorOpen() {
+    clearInteractionButtons();
+    level2buttons();
+    changeBackground(`roomOneDoorOpen`);
+    dialogue(msgLibrary2["doorOpen"]);
 }
 
 function lookPhotoPeople() {
     changeBackground(`peoplePhoto`);
     clearInteractionButtons();
-    createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToRoom);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`,states["roomDoorOpen"] === true ? returnToRoomDoorOpen : returnToRoom);
+    backbtn.classList.add(`icon`);
+    backbtn.classList.add(`backButton`);
 };
 
 function lookPhotoDino() {
-    
+    clearInteractionButtons();
+    function changeBackgroundDino() {
+        changeBackground(`dinoPhoto2`, () => dialogue(msgLibrary2["photoDino3"]))
+        states["dinoImageViewed"] = true;
+    };
+    if (states["dinoImageViewed"] === false) {
+        changeBackground(`dinoPhoto`);
+        dialogue(msgLibrary2["photoDino"], changeBackgroundDino);
+    } else if(states["dinoImageViewed"] === true){
+        changeBackgroundDino();
+    };
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
+    backbtn.classList.add(`icon`);
+    backbtn.classList.add(`backButton`);
 };
 
 function lookPhotoCat() {
-    
+    changeBackground(`catPhoto`);
+    clearInteractionButtons();
+    dialogue(msgLibrary2["photoCat"]);
+    const backbtn = createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom);
+    backbtn.classList.add(`icon`);
+    backbtn.classList.add(`backButton`);
 };
 
 function lookRight() {
-    
+    changeBackground(`roomRight`);
+    clearInteractionButtons();
+    states["roomDoorOpen"] = true;
+    dialogue(msgLibrary2["lookRight2"], states["roomDoorOpen"]? returnToRoomDoorOpen : returnToRoom)
 };
 
-function doorOpen() {
-    
+function goNextRoom() {
+    changeBackground(`stairWay`);
+    clearInteractionButtons();
+    changeBackground(`stairWay`);
 };
 
 //height, width, left, top, msg, function
 function level2buttons() {
-    if (states["roomDoorOpen"]) {
-        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"], doorOpen); //add function to go to next level.
+    if (states["doorIsOpen"]) {
+        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"], goNextRoom); //add function to go to next level.
     } else {
         createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"], doorUnopenSeq);    
     };
     createScreenElement(`12%`, `20%`, `33%`, `15%`, msgLibrary2["trophies"]);
     createScreenElement(`10%`, `7%`, `63%`, `19%`, msgLibrary2["photoPeople"], lookPhotoPeople);
     createScreenElement(`12%`, `13%`, `72%`, `28%`, msgLibrary2["photoDino"], lookPhotoDino);
-    createScreenElement(`6%`, `10%`, `78%`, `18%`, msgLibrary2["photoCat"], lookPhotoCat);
+    createScreenElement(`6%`, `10%`, `78%`, `18%`, msgLibrary2["photoLook"], lookPhotoCat);
     createScreenElement(`12%`, `6%`, `28%`, `56%`, msgLibrary2["trashbin"]);
     createScreenElement(`26%`, `9%`, `34%`, `30%`, msgLibrary2["hanger"]);
-    createScreenElement(`10%`, `8%`, `90%`, `56%`,msgLibrary2["lookRight"], lookRight);
+    const rightbtn = createScreenElement(`10%`, `8%`, `90%`, `56%`,msgLibrary2["lookRight"], lookRight);
+    rightbtn.classList.add(`icon`);
+    rightbtn.classList.add(`rightButton`);
 };

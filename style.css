@@ -71,12 +71,49 @@ body{
     background-image: url("images/roomOneDoor.png") ;
 }
 
+#imageBox.roomOneDoorOpen{
+    background-image: url("images/roomOneDoorOpen.png");
+}
+
 #imageBox.toysBox{
     background-image: url("images/toysBox.png");
 }
 
 #imageBox.peoplePhoto{
     background-image: url("images/photoPeople.png");
+}
+
+#imageBox.dinoPhoto{
+    background-image: url("images/dinoPic1.png");
+}
+
+#imageBox.dinoPhoto2{
+    background-image: url("images/dinoPic2.png");
+}
+
+#imageBox.catPhoto{
+    background-image: url("images/catImage.png");
+}
+
+#imageBox.roomRight{
+    background-image: url("images/roomRight.png");
+}
+
+#imageBox.stairWay{
+    background-image: url("images/stairway.png");
+}
+
+.icon{
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.backButton{
+    background-image: url("icons/down-square-svgrepo-com.svg");
+}
+
+.rightButton{
+    background-image: url("icons/right-square-two-tone-svgrepo-com.svg");
 }
 
 .dialogues{
