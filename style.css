@@ -71,6 +71,10 @@ body{
     background-image: url("images/roomOneDoor.png") ;
 }
 
+#imageBox.toysBox{
+    background-image: url("images/toysBox.png");
+}
+
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;

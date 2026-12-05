@@ -22,6 +22,7 @@ const msgLibrary = {
     furniture1: `Just some old furniture...`,
     furniture2: `More... Stuff...`,
     crowBar: `Now we're talking, this will do.`,
+    toys: `Huh... They really are familiar...`,
 
 };
 
@@ -131,6 +132,31 @@ function moveToRoomOne() {
     level2buttons();
 };
 
+function returnToysBox() {
+    clearInteractionButtons();
+    imageBox.removeAttribute(`class`);
+    if (states["cobWebRemoved"] && states["crowBarPicked"] === false) {
+        imageBox.setAttribute(`class`, `cobRemoved`);    
+    } else if (states["crowBarPicked"] === true) {
+        imageBox.setAttribute(`class`, `pickedCrowbar`);
+    } else {
+        imageBox.setAttribute(`class`, `attic`);
+    };
+    atticItems();
+};
+
+function toyBoxInteractions() {
+    createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToysBox);
+}
+
+function toysBoxView() {
+    clearInteractionButtons();
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, `toysBox`);
+    dialogue(msgLibrary["toys"]);
+    toyBoxInteractions();
+};
+
 
 //height, width, left, top, msg
 function atticItems() {
@@ -139,7 +165,7 @@ function atticItems() {
         level = `room1`;
         createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorOpen"], moveToRoomOne);        
     } else{
-        createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);        
+        createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]); 
     };
     createScreenElement(`15%`, `25%`, `6%`, `40%`, msgLibrary["toolBox"], toolBoxView);
     createScreenElement(`25%`, `15%`, `3%`, `60%`, msgLibrary["furniture1"]);
@@ -151,7 +177,7 @@ function atticItems() {
         const crowbar = createScreenElement(`10%`, `11%`, `88%`, `20%`, msgLibrary["crowBar"], crowBarInteraction);
         crowbar.setAttribute(`id`, `crowbar`);
     } 
-    createScreenElement(`15%`, `15%`, `85%`, `50%`, msgLibrary["toyBox"]);
+    createScreenElement(`15%`, `15%`, `85%`, `50%`, msgLibrary["toyBox"], toysBoxView);
 };
 
 //toolbox
@@ -205,22 +231,34 @@ function toolBoxView() {
 //Level 2 The Room
 const msgLibrary2 = {
     doorUnopen : `The door is locked... Maybe i need to find a key`,
+    doorUnopen2 : `I SHOULD really try to look every where`,
     doorOpen: `I need to be careful...`,
     trophies: `I used to get lots of trophies as a kid too...`,
-    hanger: `Thats a weird coat hanger..`,
+    hanger: `Thats a weird coat hanger.. Theres nothing in the bag too..`,
     trashbin: `The key couldnt be in the trash..`,
     photoPeople: `I cant see details on this picture..`,
     photoCat: `Reminds me of milo back home...`,
-    photoDino: `...`,
-    photoDino: `What the hell!!!`,
-    lookRight: `I... Need to leave soon...`,
+    photoDino: `Whats this..`,
+    photoDino2: `What the hell!!!`,
+    lookRight: `*Looks Right*`,
+    lookRight2: `I... Need to leave soon...`,
+};
+
+function doorUnopenSeq() {
+    dialogue(msgLibrary2["doorUnopen2"]);
 };
 //height, width, left, top, msg, function
 function level2buttons() {
     if (states["roomDoorOpen"]) {
         createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"]); //add function to go to next level.
     } else {
-        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"]);    
+        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"], doorUnopenSeq);    
     };
-    createScreenElement();
+    createScreenElement(`12%`, `20%`, `33%`, `15%`, msgLibrary2["trophies"]);
+    createScreenElement(`10%`, `7%`, `63%`, `19%`, msgLibrary2["photoPeople"]);
+    createScreenElement(`12%`, `13%`, `72%`, `28%`, msgLibrary2["photoDino"]);
+    createScreenElement(`6%`, `10%`, `78%`, `18%`, msgLibrary2["photoCat"]);
+    createScreenElement(`12%`, `6%`, `28%`, `56%`, msgLibrary2["trashbin"]);
+    createScreenElement(`26%`, `9%`, `34%`, `30%`, msgLibrary2["hanger"]);
+    createScreenElement(`10%`, `8%`, `90%`, `56%`,msgLibrary2["lookRight"]);
 };
