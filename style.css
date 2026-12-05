@@ -63,6 +63,10 @@ body{
     background-image: url("images/atticCrowBar.png");
 }
 
+#imageBox.pickedCrowbar{
+    background-image: url("images/atticCrowBarPicked.png");
+}
+
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;

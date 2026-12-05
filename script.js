@@ -3,9 +3,10 @@ let dialoguePlay = false;
 let level = ``;
 
 const states = {
-    dusterPicked : false,
-    cobWebRemoved : false,
-}
+    dusterPicked: false,
+    cobWebRemoved: false,
+    crowBarPicked: false,
+};
 
 //Dialogue Messages
 const msgLibrary = {
@@ -19,6 +20,8 @@ const msgLibrary = {
     toyBox: `A box of toys... The Toys look familiar...`,
     furniture1: `Just some old furniture...`,
     furniture2: `More... Stuff...`,
+    crowBar: `Now we're talking, this will do.`,
+
 };
 
 const toolBoxMsg = {
@@ -98,21 +101,36 @@ function cobWebInteraction() {
         const cobWeb = document.querySelector(`#cobWeb`);
         cobWeb.remove();
         states["cobWebRemoved"] = true;
-    })
-}
+        while (interactionScreen.firstChild) {
+            interactionScreen.removeChild(interactionScreen.firstChild)
+        }
+        atticItems();
+    });
+};
+
+function crowBarInteraction() {
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, `pickedCrowbar`);
+    const crowbar = document.querySelector(`#crowbar`);
+    states["crowBarPicked"] = true;
+    crowbar.remove();  
+};
 
 //height, width, left, top, msg
 function atticItems() {
     createScreenElement(`30%`, `20%`, `40%`, `16%`, msgLibrary["window"] );
     createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);
-    createScreenElement(`15%`, `18%`, `10%`, `40%`, msgLibrary["toolBox"], toolBoxView);
+    createScreenElement(`15%`, `25%`, `6%`, `40%`, msgLibrary["toolBox"], toolBoxView);
     createScreenElement(`25%`, `15%`, `3%`, `60%`, msgLibrary["furniture1"]);
     createScreenElement(`25%`, `10%`, `89%`, `67%`, msgLibrary["furniture2"]);
-    if (states["cobWebRemoved"] !== true) {
-        const cobWeb = createScreenElement(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"], states["dusterPicked"]? cobWebInteraction : ``);
+    if (states["cobWebRemoved"] === false) {
+        const cobWeb = createScreenElement(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"], states["dusterPicked"]? cobWebInteraction : null);
         cobWeb.setAttribute(`id`, `cobWeb`);
-    }
-    createScreenElement(`15%`, `12%`, `87%`, `50%`, msgLibrary["toyBox"]);
+    } else if(states["cobWebRemoved"] === true && states["crowBarPicked"] === false){
+        const crowbar = createScreenElement(`10%`, `11%`, `88%`, `20%`, msgLibrary["crowBar"], crowBarInteraction);
+        crowbar.setAttribute(`id`, `crowbar`);
+    } 
+    createScreenElement(`15%`, `15%`, `85%`, `50%`, msgLibrary["toyBox"]);
 };
 
 //toolbox
@@ -120,6 +138,8 @@ function dusterSeq() {
     dialogue(toolBoxMsg["duster2"]);
     let duster = document.querySelector(`#duster`);
     duster.remove();
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, `toolBoxNoDuster`)
     states["dusterPicked"] = true;
 }
 //after get the duster
@@ -128,11 +148,13 @@ function toolBoxReturn() {
         interactionScreen.removeChild(interactionScreen.firstChild);
     }
     imageBox.removeAttribute(`class`);
-    if (states["cobWebRemoved"] !== true) {
+    if (states["cobWebRemoved"] === false) {
         imageBox.setAttribute(`class`, `attic`);
-    } else {
+    } else if((states["cobWebRemoved"]=== true) && (states["crowBarPicked"] === false)){
         imageBox.setAttribute(`class`, `cobRemoved`);
-    };
+    } else if((states["cobWebRemoved"] === true) && (states["crowBarPicked"] === true)){
+        imageBox.setAttribute(`class`, `pickedCrowbar`);
+    }
     atticItems();
 }
 //height, width, left, top, msg
@@ -154,7 +176,7 @@ function toolBoxView() {
     imageBox.removeAttribute(`class`);
     if (states["dusterPicked"] !== true) {
         imageBox.setAttribute(`class`, `toolBox`);
-    } else {
+    } else{
         imageBox.setAttribute(`class`, `toolBoxNoDuster`);
     }
     while (interactionScreen.firstChild) {
