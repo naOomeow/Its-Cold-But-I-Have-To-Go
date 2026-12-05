@@ -152,7 +152,11 @@ function toolBoxInteractionScreen() {
 function toolBoxView() {
     console.log(`looking into tool box`);
     imageBox.removeAttribute(`class`);
-    imageBox.setAttribute(`class`, `toolBox`);
+    if (states["dusterPicked"] !== true) {
+        imageBox.setAttribute(`class`, `toolBox`);
+    } else {
+        imageBox.setAttribute(`class`, `toolBoxNoDuster`);
+    }
     while (interactionScreen.firstChild) {
         interactionScreen.removeChild(interactionScreen.firstChild);        
     };
