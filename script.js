@@ -102,7 +102,7 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
-    element.style.backgroundColor = `#00000065`; 
+    element.style.backgroundColor = `#00000000`; 
     element.style.border = `none`;
     element.type = `button`;
     element.style.cursor = `pointer`;
@@ -252,7 +252,7 @@ const msgLibrary2 = {
     photoDino3: `I need to get out...`,
     lookRight: `*Looks Right*`,
     lookRight2: `I... Need to leave soon...`,
-    doorOpen: `The door Opened?`,
+    doorOpen2: `The door Opened?`,
 };
 
 function doorUnopenSeq() {
@@ -269,7 +269,7 @@ function returnToRoomDoorOpen() {
     clearInteractionButtons();
     level2buttons();
     changeBackground(`roomOneDoorOpen`);
-    dialogue(msgLibrary2["doorOpen"]);
+    dialogue(msgLibrary2["doorOpen2"]);
 }
 
 function lookPhotoPeople() {
@@ -321,7 +321,7 @@ function goNextRoom() {
 
 //height, width, left, top, msg, function
 function level2buttons() {
-    if (states["doorIsOpen"]) {
+    if (states["roomDoorOpen"]) {
         createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"], goNextRoom); //add function to go to next level.
     } else {
         createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"], doorUnopenSeq);    
