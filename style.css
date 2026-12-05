@@ -67,6 +67,10 @@ body{
     background-image: url("images/atticCrowBarPicked.png");
 }
 
+#imageBox.roomOneDoor{
+    background-image: url("images/roomOneDoor.png") ;
+}
+
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;

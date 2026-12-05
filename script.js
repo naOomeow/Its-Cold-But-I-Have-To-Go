@@ -76,6 +76,12 @@ startBtn.addEventListener(`click`, () => {
     dialogue(msgLibrary["start"]);
 });
 
+function clearInteractionButtons() {
+    while (interactionScreen.firstChild) {
+        interactionScreen.removeChild(interactionScreen.firstChild);
+    };
+};
+
 function createScreenElement(height, width, left, top, msg, onClose = null) {
     const element = document.createElement(`button`);
     element.style.height = height;
@@ -83,7 +89,7 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
-    element.style.backgroundColor = `#00000065`;
+    element.style.backgroundColor = `#00000000`;
     element.style.border = `none`;
     element.type = `button`;
     element.style.cursor = `pointer`;
@@ -101,9 +107,7 @@ function cobWebInteraction() {
         const cobWeb = document.querySelector(`#cobWeb`);
         cobWeb.remove();
         states["cobWebRemoved"] = true;
-        while (interactionScreen.firstChild) {
-            interactionScreen.removeChild(interactionScreen.firstChild)
-        }
+        clearInteractionButtons();
         atticItems();
     });
 };
@@ -113,13 +117,28 @@ function crowBarInteraction() {
     imageBox.setAttribute(`class`, `pickedCrowbar`);
     const crowbar = document.querySelector(`#crowbar`);
     states["crowBarPicked"] = true;
-    crowbar.remove();  
+    crowbar.remove();
+    clearInteractionButtons()
+    atticItems();
 };
+
+//Load new room
+function moveToRoomOne() {
+    clearInteractionButtons();
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, `roomOneDoor`);
+};
+
 
 //height, width, left, top, msg
 function atticItems() {
     createScreenElement(`30%`, `20%`, `40%`, `16%`, msgLibrary["window"] );
-    createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);
+    if (states["crowBarPicked"] === true) {
+        level = `room1`;
+        createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorOpen"], moveToRoomOne);        
+    } else{
+        createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);        
+    };
     createScreenElement(`15%`, `25%`, `6%`, `40%`, msgLibrary["toolBox"], toolBoxView);
     createScreenElement(`25%`, `15%`, `3%`, `60%`, msgLibrary["furniture1"]);
     createScreenElement(`25%`, `10%`, `89%`, `67%`, msgLibrary["furniture2"]);
@@ -144,9 +163,7 @@ function dusterSeq() {
 }
 //after get the duster
 function toolBoxReturn() {
-    while (interactionScreen.firstChild) {
-        interactionScreen.removeChild(interactionScreen.firstChild);
-    }
+    clearInteractionButtons();
     imageBox.removeAttribute(`class`);
     if (states["cobWebRemoved"] === false) {
         imageBox.setAttribute(`class`, `attic`);
@@ -179,9 +196,7 @@ function toolBoxView() {
     } else{
         imageBox.setAttribute(`class`, `toolBoxNoDuster`);
     }
-    while (interactionScreen.firstChild) {
-        interactionScreen.removeChild(interactionScreen.firstChild);        
-    };
+    clearInteractionButtons();
     toolBoxInteractionScreen();
 };
 
