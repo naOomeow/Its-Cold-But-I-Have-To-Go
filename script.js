@@ -6,6 +6,7 @@ const states = {
     dusterPicked: false,
     cobWebRemoved: false,
     crowBarPicked: false,
+    roomDoorOpen: false,
 };
 
 //Dialogue Messages
@@ -89,7 +90,7 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     element.style.position = `absolute`;
     element.style.left = left;
     element.style.top = top;
-    element.style.backgroundColor = `#00000000`;
+    element.style.backgroundColor = `#00000065`;
     element.style.border = `none`;
     element.type = `button`;
     element.style.cursor = `pointer`;
@@ -127,6 +128,7 @@ function moveToRoomOne() {
     clearInteractionButtons();
     imageBox.removeAttribute(`class`);
     imageBox.setAttribute(`class`, `roomOneDoor`);
+    level2buttons();
 };
 
 
@@ -171,9 +173,9 @@ function toolBoxReturn() {
         imageBox.setAttribute(`class`, `cobRemoved`);
     } else if((states["cobWebRemoved"] === true) && (states["crowBarPicked"] === true)){
         imageBox.setAttribute(`class`, `pickedCrowbar`);
-    }
+    };
     atticItems();
-}
+};
 //height, width, left, top, msg
 function toolBoxInteractionScreen() {
     createScreenElement(`15%`, `46%`, `43%`, `22%`, toolBoxMsg["hammer"]);
@@ -200,3 +202,25 @@ function toolBoxView() {
     toolBoxInteractionScreen();
 };
 
+//Level 2 The Room
+const msgLibrary2 = {
+    doorUnopen : `The door is locked... Maybe i need to find a key`,
+    doorOpen: `I need to be careful...`,
+    trophies: `I used to get lots of trophies as a kid too...`,
+    hanger: `Thats a weird coat hanger..`,
+    trashbin: `The key couldnt be in the trash..`,
+    photoPeople: `I cant see details on this picture..`,
+    photoCat: `Reminds me of milo back home...`,
+    photoDino: `...`,
+    photoDino: `What the hell!!!`,
+    lookRight: `I... Need to leave soon...`,
+};
+//height, width, left, top, msg, function
+function level2buttons() {
+    if (states["roomDoorOpen"]) {
+        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"]); //add function to go to next level.
+    } else {
+        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"]);    
+    };
+    createScreenElement();
+};
