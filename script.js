@@ -84,6 +84,12 @@ function clearInteractionButtons() {
     };
 };
 
+//function to change background image
+function changeBackground(classId) {
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, classId);
+};
+
 function createScreenElement(height, width, left, top, msg, onClose = null) {
     const element = document.createElement(`button`);
     element.style.height = height;
@@ -104,8 +110,7 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
 
 function cobWebInteraction() {
     dialogue(`i should clean these`, () => {
-        imageBox.removeAttribute(`class`);
-        imageBox.setAttribute(`class`, `cobRemoved`);
+        changeBackground(`cobRemoved`);
         const cobWeb = document.querySelector(`#cobWeb`);
         cobWeb.remove();
         states["cobWebRemoved"] = true;
@@ -115,8 +120,7 @@ function cobWebInteraction() {
 };
 
 function crowBarInteraction() {
-    imageBox.removeAttribute(`class`);
-    imageBox.setAttribute(`class`, `pickedCrowbar`);
+    changeBackground(`pickedCrowbar`);
     const crowbar = document.querySelector(`#crowbar`);
     states["crowBarPicked"] = true;
     crowbar.remove();
@@ -127,8 +131,7 @@ function crowBarInteraction() {
 //Load new room
 function moveToRoomOne() {
     clearInteractionButtons();
-    imageBox.removeAttribute(`class`);
-    imageBox.setAttribute(`class`, `roomOneDoor`);
+    changeBackground(`roomOneDoor`);
     level2buttons();
 };
 
@@ -136,11 +139,11 @@ function returnToysBox() {
     clearInteractionButtons();
     imageBox.removeAttribute(`class`);
     if (states["cobWebRemoved"] && states["crowBarPicked"] === false) {
-        imageBox.setAttribute(`class`, `cobRemoved`);    
+        changeBackground(`cobRemoved`)    
     } else if (states["crowBarPicked"] === true) {
-        imageBox.setAttribute(`class`, `pickedCrowbar`);
+        changeBackground(`pickedCrowbar`)
     } else {
-        imageBox.setAttribute(`class`, `attic`);
+        changeBackground(`attic`)
     };
     atticItems();
 };
@@ -151,8 +154,7 @@ function toyBoxInteractions() {
 
 function toysBoxView() {
     clearInteractionButtons();
-    imageBox.removeAttribute(`class`);
-    imageBox.setAttribute(`class`, `toysBox`);
+    changeBackground(`toysBox`);
     dialogue(msgLibrary["toys"]);
     toyBoxInteractions();
 };
@@ -185,20 +187,18 @@ function dusterSeq() {
     dialogue(toolBoxMsg["duster2"]);
     let duster = document.querySelector(`#duster`);
     duster.remove();
-    imageBox.removeAttribute(`class`);
-    imageBox.setAttribute(`class`, `toolBoxNoDuster`)
+    changeBackground(`toolBoxNoDuster`);
     states["dusterPicked"] = true;
 }
 //after get the duster
 function toolBoxReturn() {
     clearInteractionButtons();
-    imageBox.removeAttribute(`class`);
     if (states["cobWebRemoved"] === false) {
-        imageBox.setAttribute(`class`, `attic`);
+        changeBackground(`attic`)
     } else if((states["cobWebRemoved"]=== true) && (states["crowBarPicked"] === false)){
-        imageBox.setAttribute(`class`, `cobRemoved`);
+        changeBackground(`cobRemoved`)
     } else if((states["cobWebRemoved"] === true) && (states["crowBarPicked"] === true)){
-        imageBox.setAttribute(`class`, `pickedCrowbar`);
+        changeBackground(`pickedCrowbar`)
     };
     atticItems();
 };
@@ -218,11 +218,10 @@ function toolBoxInteractionScreen() {
 
 function toolBoxView() {
     console.log(`looking into tool box`);
-    imageBox.removeAttribute(`class`);
     if (states["dusterPicked"] !== true) {
-        imageBox.setAttribute(`class`, `toolBox`);
+        changeBackground(`toolBox`)
     } else{
-        imageBox.setAttribute(`class`, `toolBoxNoDuster`);
+        changeBackground(`toolBoxNoDuster`)
     }
     clearInteractionButtons();
     toolBoxInteractionScreen();
@@ -247,18 +246,47 @@ const msgLibrary2 = {
 function doorUnopenSeq() {
     dialogue(msgLibrary2["doorUnopen2"]);
 };
+
+function returnToRoom() {
+    clearInteractionButtons();
+    level2buttons();
+    changeBackground(`roomOneDoor`);
+}
+
+function lookPhotoPeople() {
+    changeBackground(`peoplePhoto`);
+    clearInteractionButtons();
+    createScreenElement(`10%`, `100%`, `0%`, `90%`, `...`, returnToRoom);
+};
+
+function lookPhotoDino() {
+    
+};
+
+function lookPhotoCat() {
+    
+};
+
+function lookRight() {
+    
+};
+
+function doorOpen() {
+    
+};
+
 //height, width, left, top, msg, function
 function level2buttons() {
     if (states["roomDoorOpen"]) {
-        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"]); //add function to go to next level.
+        createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorOpen"], doorOpen); //add function to go to next level.
     } else {
         createScreenElement(`51%`, `19%`, `6%`, `15%`, msgLibrary2["doorUnopen"], doorUnopenSeq);    
     };
     createScreenElement(`12%`, `20%`, `33%`, `15%`, msgLibrary2["trophies"]);
-    createScreenElement(`10%`, `7%`, `63%`, `19%`, msgLibrary2["photoPeople"]);
-    createScreenElement(`12%`, `13%`, `72%`, `28%`, msgLibrary2["photoDino"]);
-    createScreenElement(`6%`, `10%`, `78%`, `18%`, msgLibrary2["photoCat"]);
+    createScreenElement(`10%`, `7%`, `63%`, `19%`, msgLibrary2["photoPeople"], lookPhotoPeople);
+    createScreenElement(`12%`, `13%`, `72%`, `28%`, msgLibrary2["photoDino"], lookPhotoDino);
+    createScreenElement(`6%`, `10%`, `78%`, `18%`, msgLibrary2["photoCat"], lookPhotoCat);
     createScreenElement(`12%`, `6%`, `28%`, `56%`, msgLibrary2["trashbin"]);
     createScreenElement(`26%`, `9%`, `34%`, `30%`, msgLibrary2["hanger"]);
-    createScreenElement(`10%`, `8%`, `90%`, `56%`,msgLibrary2["lookRight"]);
+    createScreenElement(`10%`, `8%`, `90%`, `56%`,msgLibrary2["lookRight"], lookRight);
 };

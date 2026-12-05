@@ -75,6 +75,10 @@ body{
     background-image: url("images/toysBox.png");
 }
 
+#imageBox.peoplePhoto{
+    background-image: url("images/photoPeople.png");
+}
+
 .dialogues{
     background-color: rgba(0, 0, 0, 0.381);
     box-sizing: border-box;
