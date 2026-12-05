@@ -78,46 +78,35 @@ function createScreenElement(height, width, left, top, msg, onClose = null) {
     interactionScreen.appendChild(element);
 };
 
-function atticWindow(height, width, left, top, msg, onClose) {
-    createScreenElement(height, width, left, top, msg , onClose);
+//height, width, left, top, msg
+function atticItems() {
+    createScreenElement(`30%`, `20%`, `40%`, `16%`, msgLibrary["window"] );
+    createScreenElement(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);
+    createScreenElement(`15%`, `18%`, `10%`, `40%`, msgLibrary["toolBox"], toolBoxView);
+    createScreenElement(`25%`, `15%`, `3%`, `60%`, msgLibrary["furniture1"]);
+    createScreenElement(`25%`, `10%`, `89%`, `67%`, msgLibrary["furniture2"]);
+    createScreenElement(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"]);
+    createScreenElement(`15%`, `12%`, `87%`, `50%`, msgLibrary["toyBox"]);
 };
 
-function atticTrapDoor(height, width, left, top, msg,  onClose) {
-    createScreenElement(height, width, left, top, msg,  onClose);
-};
+//toolbox
+const intScrnBtn = document.querySelectorAll(`.clickies`);
 
-function furniture1(height, width, left, top, msg,  onClose) {
-    createScreenElement(height, width, left, top, msg,  onClose);
-};
-
-function furniture2(height, width, left, top, msg,  onClose) {
-    createScreenElement(height, width, left, top, msg,  onClose);
-};
-
-function toyBox(height, width, left, top, msg,  onClose) {
-    createScreenElement(height, width, left, top, msg,  onClose);
-};
-
-function cobWeb(height, width, left, top, msg,  onClose) {
-    createScreenElement(height, width, left, top, msg,  onClose);
-};
-
-function toolBox(height, width, left, top, msg, onClose) {
-    createScreenElement(height, width, left, top, msg, onClose);
+function toolBoxInteractionScreen() {
+    
 };
 
 function toolBoxView() {
     console.log(`looking into tool box`);
+    imageBox.removeAttribute(`class`);
+    imageBox.setAttribute(`class`, `toolBox`);
+    while (interactionScreen.firstChild) {
+        interactionScreen.removeChild(interactionScreen.firstChild);        
+    };
+    toolBoxInteractionScreen();
 };
 
-//attic window, height = 30%, width = 20%, left = 40%, top = 19%, msg = msgLibrary["window"]
-//height, width, left, top, msg
-function atticItems() {
-    atticWindow(`30%`, `20%`, `40%`, `16%`, msgLibrary["window"] );
-    atticTrapDoor(`16%`, `25%`, `38%`, `58%`, msgLibrary["trapDoorUnopen"]);
-    toolBox(`15%`, `18%`, `10%`, `40%`, msgLibrary["toolBox"], toolBoxView);
-    furniture1(`25%`, `15%`, `20px`, `60%`, msgLibrary["furniture1"]);
-    furniture2(`25%`, `10%`, `89%`, `67%`, msgLibrary["furniture2"]);
-    cobWeb(`25%`, `10%`, `90%`, `20%`, msgLibrary["cobWebUnclean"]);
-    toyBox(`15%`, `12%`, `87%`, `50%`, msgLibrary["toyBox"]);
-};
+//after get the duster
+function toolBoxReturn() {
+    dialogue(`i could use this on the cobweb`);
+}
